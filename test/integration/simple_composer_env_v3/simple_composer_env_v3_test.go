@@ -37,6 +37,7 @@ func TestSimpleComposerEnvV3Module(t *testing.T) {
 		assert.Equal(composer.GetStringOutput("gcs_bucket"), op.Get("config.dagGcsPrefix").String(), "GCS-Dag is valid")
 		assert.Equal("RETENTION_MODE_ENABLED", op.Get("config.dataRetentionConfig.airflowMetadataRetentionConfig.retentionMode").String(), "Airflow metadata retention mode is valid")
 		assert.Equal("90", op.Get("config.dataRetentionConfig.airflowMetadataRetentionConfig.retentionDays").String(), "Airflow metadata retention days are valid")
+		assert.True(op.Get("config.softwareConfig.cloudDataLineageIntegration.enabled").Bool(), "Cloud Data Lineage Integration is enabled")
 	})
 	composer.Test()
 }
